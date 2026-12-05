@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal – welcome (embed)</title>
+<style>html,body{margin:0;padding:0;background:transparent}</style>
+</head>
+<body>
+<!-- ===== START WIDGET ===== -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Domine:wght@500;700&display=swap');
+  .cpw{--navy:#1F3A5F;--steel:#46698C;--link:#5B8DB8;--gold:#E3A33B;--green:#6F9E55;--ink:#24292E;--muted:#5F6062;--surface:#F4F6F8;--line:#DEE2E6;
+    font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);line-height:1.55;width:100%;box-sizing:border-box}
+  .cpw *{box-sizing:border-box}
+  .cpw a{color:inherit;text-decoration:none}
+
+  /* Hero */
+  .cpw-hero{position:relative;overflow:hidden;border-radius:12px;padding:48px 52px 44px;color:#fff;
+    background:
+      radial-gradient(70% 140% at 100% 0%, rgba(91,141,184,.30) 0 40%, transparent 40.5%),
+      radial-gradient(60% 120% at 85% 120%, rgba(70,105,140,.45) 0 45%, transparent 45.5%),
+      linear-gradient(120deg,#172D4A 0%, #1F3A5F 55%, #2B4E78 100%);}
+  .cpw-hero::after{content:"";position:absolute;right:-60px;top:-40px;width:420px;height:420px;border-radius:50%;
+    border:2px solid rgba(227,163,59,.35)}
+  .cpw-eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .cpw-hero h1{font-family:Domine,Georgia,serif;font-weight:700;font-size:40px;line-height:1.15;margin:0 0 14px;max-width:760px;color:#fff}
+  .cpw-hero p{font-size:17px;max-width:680px;margin:0 0 26px;color:rgba(255,255,255,.88)}
+  .cpw-rule{width:72px;height:4px;border-radius:2px;background:var(--gold);margin:0 0 22px}
+  .cpw-cta{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+  .cpw-btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:8px;background:var(--gold);color:#1d1d1d !important}
+  .cpw-btn.ghost{background:transparent;color:#fff !important;border:1.5px solid rgba(255,255,255,.7)}
+  .cpw-btn:hover{filter:brightness(1.05)}
+
+  /* Section titles */
+  .cpw-h2{font-size:20px;font-weight:600;color:var(--navy);margin:38px 0 18px;padding-bottom:9px;position:relative}
+  .cpw-h2::after{content:"";position:absolute;left:0;bottom:0;width:36px;height:3px;border-radius:2px;background:var(--gold)}
+
+  /* Action tiles */
+  .cpw-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .cpw-tile{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px;transition:border-color .15s, transform .15s}
+  .cpw-tile:hover{border-color:var(--steel);transform:translateY(-2px)}
+  .cpw-ico{width:44px;height:44px;border-radius:10px;background:#E6EEF5;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .cpw-ico svg{width:22px;height:22px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .cpw-tile h3{font-size:16px;font-weight:600;margin:0 0 6px;color:var(--ink)}
+  .cpw-tile p{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .cpw-go{font-size:13px;font-weight:600;color:var(--steel)}
+
+  /* Steps + side panel */
+  .cpw-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:0}
+  .cpw-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 26px}
+  .cpw-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .cpw-num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:15px}
+  .cpw-steps h4{font-size:15px;font-weight:600;margin:0 0 6px}
+  .cpw-steps p{font-size:14px;color:var(--muted);margin:0}
+  .cpw-dates{list-style:none;margin:0;padding:0}
+  .cpw-dates li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #EEF0F2;font-size:14px}
+  .cpw-dates li:last-child{border-bottom:0}
+  .cpw-cal{min-width:50px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px 0;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.05em}
+  .cpw-cal b{display:block;font-size:18px;color:var(--navy);letter-spacing:0}
+  .cpw-sub{color:var(--muted);font-size:13px}
+
+  /* Contact band */
+  .cpw-contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;
+    background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:22px 26px}
+  .cpw-contact h3{font-family:Domine,Georgia,serif;font-size:20px;color:var(--navy);margin:0 0 4px}
+  .cpw-contact p{margin:0;font-size:14px;color:var(--muted)}
+  .cpw-btn.navy{background:var(--navy);color:#fff !important}
+
+  .cpw-foot{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:12px;color:var(--muted)}
+  .cpw-foot svg{width:14px;height:14px;stroke:var(--green);fill:none;stroke-width:2}
+
+  @media (max-width:1100px){.cpw-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cpw-row{grid-template-columns:1fr}}
+  @media (max-width:640px){.cpw-hero{padding:32px 26px}.cpw-hero h1{font-size:30px}.cpw-tiles,.cpw-steps{grid-template-columns:1fr}}
+</style>
+
+<div class="cpw">
+  <!-- Hero -->
+  <section class="cpw-hero">
+    <span class="cpw-eyebrow">Client Portal</span>
+    <h1>Welcome. Everything you share with Your Firm, in one secure place.</h1>
+    <div class="cpw-rule"></div>
+    <p>Upload documents, review what your team has prepared for you, and keep track of what's due, all without email attachments. Your files are stored securely and filed straight to your engagement.</p>
+    <div class="cpw-cta">
+      <a class="cpw-btn" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+        Upload documents
+      </a>
+      <a class="cpw-btn ghost" href="#">View my documents</a>
+    </div>
+  </section>
+
+  <!-- Quick actions -->
+  <h2 class="cpw-h2">What would you like to do?</h2>
+  <div class="cpw-tiles">
+    <a class="cpw-tile" href="#">
+      <div class="cpw-ico"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg></div>
+      <h3>My Documents</h3>
+      <p>Returns, financial statements, engagement letters and reports from your team.</p>
+      <span class="cpw-go">Open →</span>
+    </a>
+    <a class="cpw-tile" href="#">
+      <div class="cpw-ico"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3zM12 11v6M9 14h6"/></svg></div>
+      <h3>Upload Documents</h3>
+      <p>Send W-2s, 1099s, K-1s, bank statements and PBC items securely.</p>
+      <span class="cpw-go">Upload →</span>
+    </a>
+    <a class="cpw-tile" href="#">
+      <div class="cpw-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+      <h3>Open Requests</h3>
+      <p>See what your team needs from you, and mark items complete.</p>
+      <span class="cpw-go">Review →</span>
+    </a>
+    <a class="cpw-tile" href="#">
+      <div class="cpw-ico"><svg viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4l5 16M17 4v16"/></svg></div>
+      <h3>Resource Library</h3>
+      <p>Tax organizer checklist, how-to guides and helpful firm resources.</p>
+      <span class="cpw-go">Browse →</span>
+    </a>
+  </div>
+
+  <!-- How it works + key dates -->
+  <h2 class="cpw-h2">How it works</h2>
+  <div class="cpw-row">
+    <div class="cpw-card">
+      <div class="cpw-steps">
+        <div>
+          <div class="cpw-num">1</div>
+          <h4>Upload</h4>
+          <p>Drag your files into <strong>Upload Documents</strong>. They go directly to your engagement team.</p>
+        </div>
+        <div>
+          <div class="cpw-num">2</div>
+          <h4>We get to work</h4>
+          <p>Your team is notified, reviews your documents and follows up through <strong>Open Requests</strong>.</p>
+        </div>
+        <div>
+          <div class="cpw-num">3</div>
+          <h4>Review &amp; sign</h4>
+          <p>Finished deliverables appear in <strong>My Documents</strong>, ready to review, download or sign.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cpw-card">
+      <ul class="cpw-dates">
+        <li><span class="cpw-cal">JAN<b>15</b></span><div>Q4 estimated tax payment<div class="cpw-sub">Individuals &amp; businesses</div></div></li>
+        <li><span class="cpw-cal">JAN<b>31</b></span><div>W-2 &amp; 1099 forms issued<div class="cpw-sub">Upload yours when received</div></div></li>
+        <li><span class="cpw-cal">MAR<b>16</b></span><div>S-corp &amp; partnership returns<div class="cpw-sub">Extension deadline if needed</div></div></li>
+        <li><span class="cpw-cal">APR<b>15</b></span><div>Individual &amp; C-corp returns<div class="cpw-sub">Plus Q1 estimated payment</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="cpw-contact">
+    <div>
+      <h3>Questions? Your team is here to help.</h3>
+      <p>Reach your engagement team directly, or book a time that works for you.</p>
+    </div>
+    <div class="cpw-cta">
+      <a class="cpw-btn navy" href="#">Contact my advisor</a>
+      <a class="cpw-btn ghost" href="#" style="color:#1F3A5F !important;border-color:#1F3A5F">Book a meeting</a>
+    </div>
+  </div>
+
+  <div class="cpw-foot">
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    Secured by M-Files · Encrypted in transit and at rest · Access limited to you and your team
+  </div>
+</div>
+<!-- ===== END WIDGET ===== -->
+</body>
+</html>
