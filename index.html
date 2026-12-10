@@ -70,7 +70,31 @@
   .cpw-foot{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:12px;color:var(--muted)}
   .cpw-foot svg{width:14px;height:14px;stroke:var(--green);fill:none;stroke-width:2}
 
-  @media (max-width:1100px){.cpw-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cpw-row{grid-template-columns:1fr}}
+  /* Today at a glance: weather + news */
+  .cpw-today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:22px}
+  .cpw-wx-now{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+  .cpw-wx-ico{width:56px;height:56px;border-radius:14px;background:#E6EEF5;display:flex;align-items:center;justify-content:center;flex:none}
+  .cpw-wx-ico svg{width:32px;height:32px;stroke:var(--navy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .cpw-wx-temp{font-size:38px;font-weight:700;color:var(--navy);line-height:1}
+  .cpw-wx-desc{font-size:14px;color:var(--muted);margin-top:4px}
+  .cpw-wx-place{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin-bottom:12px}
+  .cpw-wx-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid #EEF0F2;padding-top:14px}
+  .cpw-wx-day{text-align:center;font-size:13px;color:var(--muted)}
+  .cpw-wx-day b{display:block;color:var(--ink);font-size:13px;margin-bottom:6px}
+  .cpw-wx-day svg{width:22px;height:22px;stroke:var(--steel);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}
+  .cpw-wx-day span{color:var(--navy);font-weight:600}
+  .cpw-news{list-style:none;margin:0;padding:0}
+  .cpw-news li{padding:10px 0;border-bottom:1px solid #EEF0F2}
+  .cpw-news li:last-child{border-bottom:0}
+  .cpw-news a{font-size:14px;font-weight:600;color:var(--ink)}
+  .cpw-news a:hover{color:var(--steel);text-decoration:underline}
+  .cpw-news .cpw-sub{margin-top:2px}
+  .cpw-card-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .cpw-card-head h3{font-size:16px;font-weight:600;color:var(--navy);margin:0}
+  .cpw-src{font-size:12px;color:var(--muted)}
+  .cpw-empty{font-size:14px;color:var(--muted);padding:8px 0}
+
+  @media (max-width:1100px){.cpw-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cpw-row,.cpw-today{grid-template-columns:1fr}}
   @media (max-width:640px){.cpw-hero{padding:32px 26px}.cpw-hero h1{font-size:30px}.cpw-tiles,.cpw-steps{grid-template-columns:1fr}}
 </style>
 
@@ -117,6 +141,20 @@
       <p>Tax organizer checklist, how-to guides and helpful firm resources.</p>
       <span class="cpw-go">Browse →</span>
     </a>
+  </div>
+
+  <!-- Today at a glance: live weather (Open-Meteo) + headlines (news.json, refreshed by GitHub Actions) -->
+  <h2 class="cpw-h2">Today at a glance</h2>
+  <div class="cpw-today">
+    <div class="cpw-card" id="cpw-weather">
+      <div class="cpw-card-head"><h3>Weather</h3><span class="cpw-src">Open-Meteo</span></div>
+      <div class="cpw-wx-place" id="cpw-wx-place">Pittsburgh, PA</div>
+      <div class="cpw-empty" id="cpw-wx-body">Loading current conditions…</div>
+    </div>
+    <div class="cpw-card">
+      <div class="cpw-card-head"><h3>Tax &amp; accounting news</h3><span class="cpw-src" id="cpw-news-src">Accounting Today</span></div>
+      <ul class="cpw-news" id="cpw-news"><li class="cpw-empty">Loading headlines…</li></ul>
+    </div>
   </div>
 
   <!-- How it works + key dates -->
@@ -168,6 +206,71 @@
     Secured by M-Files · Encrypted in transit and at rest · Access limited to you and your team
   </div>
 </div>
+<script>
+/* Today at a glance. Location can be overridden with ?lat=..&lon=..&place=.. on the page URL. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var LAT = q.get('lat') || '40.4406', LON = q.get('lon') || '-79.9959', PLACE = q.get('place') || 'Pittsburgh, PA';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  $('cpw-wx-place').textContent = PLACE;
+
+  var ICONS = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    partly: '<path d="M8 3v1.5M3.5 8H2M4.8 4.8l1 1M13 5.5a4 4 0 0 0-7 3"/><path d="M8 20h9a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.6A3.3 3.3 0 0 0 8 20z"/>',
+    cloud: '<path d="M7 19h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.8A3.7 3.7 0 0 0 7 19z"/>',
+    fog: '<path d="M7 13h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7 13zM4 17h16M6 21h12"/>',
+    rain: '<path d="M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+    snow: '<path d="M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7 15zM8 19h.01M12 21h.01M16 19h.01M10 17h.01M14 17h.01"/>',
+    storm: '<path d="M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7 15zM13 15l-3 4h4l-3 4"/>'
+  };
+  function wmo(code) {
+    if (code === 0) return ['Clear', 'sun'];
+    if (code <= 2) return ['Partly cloudy', 'partly'];
+    if (code === 3) return ['Overcast', 'cloud'];
+    if (code <= 48) return ['Fog', 'fog'];
+    if (code <= 57) return ['Drizzle', 'rain'];
+    if (code <= 67) return ['Rain', 'rain'];
+    if (code <= 77) return ['Snow', 'snow'];
+    if (code <= 82) return ['Rain showers', 'rain'];
+    if (code <= 86) return ['Snow showers', 'snow'];
+    return ['Thunderstorms', 'storm'];
+  }
+  var svg = function (k) { return '<svg viewBox="0 0 24 24">' + ICONS[k] + '</svg>'; };
+
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+        '&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+        '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=4')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      var now = wmo(d.current.weather_code), html =
+        '<div class="cpw-wx-now"><div class="cpw-wx-ico">' + svg(now[1]) + '</div><div>' +
+        '<div class="cpw-wx-temp">' + Math.round(d.current.temperature_2m) + '°F</div>' +
+        '<div class="cpw-wx-desc">' + now[0] + ' · Wind ' + Math.round(d.current.wind_speed_10m) + ' mph · H ' +
+        Math.round(d.daily.temperature_2m_max[0]) + '° L ' + Math.round(d.daily.temperature_2m_min[0]) + '°</div></div></div>' +
+        '<div class="cpw-wx-days">';
+      for (var i = 1; i <= 3; i++) {
+        var day = new Date(d.daily.time[i] + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' });
+        html += '<div class="cpw-wx-day"><b>' + day + '</b>' + svg(wmo(d.daily.weather_code[i])[1]) +
+          '<span>' + Math.round(d.daily.temperature_2m_max[i]) + '°</span> / ' + Math.round(d.daily.temperature_2m_min[i]) + '°</div>';
+      }
+      var body = $('cpw-wx-body'); body.className = ''; body.innerHTML = html + '</div>';
+    })
+    .catch(function () { $('cpw-wx-body').textContent = 'Weather is unavailable right now.'; });
+
+  fetch('news.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (n) {
+      if (n.source) $('cpw-news-src').textContent = n.source;
+      $('cpw-news').innerHTML = n.items.slice(0, 5).map(function (it) {
+        var when = it.published ? new Date(it.published).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+        return '<li><a href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' +
+          (when ? '<div class="cpw-sub">' + when + '</div>' : '') + '</li>';
+      }).join('');
+    })
+    .catch(function () { $('cpw-news').innerHTML = '<li class="cpw-empty">Headlines are unavailable right now.</li>'; });
+})();
+</script>
 <!-- ===== END WIDGET ===== -->
 </body>
 </html>
