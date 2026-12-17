@@ -1,7 +1,27 @@
 {
   "source": "Accounting Today",
-  "updated": "2026-12-17T09:40:49.602Z",
+  "updated": "2026-12-17T17:53:53.198Z",
   "items": [
+    {
+      "title": "FASB proposes to improve debt default disclosures",
+      "link": "https://www.accountingtoday.com/news/fasb-proposes-to-improve-debt-default-disclosures",
+      "published": "2026-12-17T16:45:25.000Z"
+    },
+    {
+      "title": "Senate passes TAS Act with SECURE 2.0 corrections",
+      "link": "https://www.accountingtoday.com/news/senate-passes-taxpayer-assistance-and-service-act-with-secure-2-0-corrections",
+      "published": "2026-12-17T14:03:32.000Z"
+    },
+    {
+      "title": "What CPA firms should ask before choosing a cloud hosting provider",
+      "link": "https://www.accountingtoday.com/opinion/what-cpa-firms-should-ask-before-choosing-a-cloud-hosting-provider",
+      "published": "2026-12-17T14:00:00.000Z"
+    },
+    {
+      "title": "What does the CFO think you just approved?",
+      "link": "https://www.accountingtoday.com/opinion/what-does-the-cfo-think-you-just-approved",
+      "published": "2026-12-17T14:00:00.000Z"
+    },
     {
       "title": "Accounting’s biggest issues: The people problem",
       "link": "https://www.accountingtoday.com/news/accounting-s-biggest-issues-the-people-problem",
@@ -11,26 +31,6 @@
       "title": "Current adds Jersey firm",
       "link": "https://www.accountingtoday.com/news/current-adds-jersey-firm",
       "published": "2026-12-16T20:30:06.000Z"
-    },
-    {
-      "title": "PKF creates international firm",
-      "link": "https://www.accountingtoday.com/news/pkf-oconnor-davies-little-john-creates-international-firm",
-      "published": "2026-12-16T16:54:37.000Z"
-    },
-    {
-      "title": "AI data center tax pushed by progressive, moderate Democrats",
-      "link": "https://www.accountingtoday.com/external-article/ai-data-center-tax-pushed-by-progressive-moderate-democrats",
-      "published": "2026-12-16T15:29:12.000Z"
-    },
-    {
-      "title": "Companies launch Coalition for Machine Trust, led by former PCAOB member",
-      "link": "https://www.accountingtoday.com/news/companies-launch-coalition-for-machine-trust-led-by-former-pcaob-member",
-      "published": "2026-12-16T15:00:00.000Z"
-    },
-    {
-      "title": "TaxRay announces Thomson Reuters Ventures investment, will expand platform, enter new markets",
-      "link": "https://www.accountingtoday.com/news/taxray-announces-thomson-reuters-investment-will-expand-platform-enter-new-markets",
-      "published": "2026-12-16T14:00:00.000Z"
     }
   ]
 }
