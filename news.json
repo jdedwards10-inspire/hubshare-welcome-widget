@@ -1,7 +1,22 @@
 {
   "source": "Accounting Today",
-  "updated": "2026-12-18T19:43:41.229Z",
+  "updated": "2026-12-19T00:24:49.598Z",
   "items": [
+    {
+      "title": "PCAOB publishes guidance on super intelligence",
+      "link": "https://www.accountingtoday.com/news/pcaob-publishes-guidance-on-super-intelligence",
+      "published": "2026-12-18T21:45:01.000Z"
+    },
+    {
+      "title": "TAS Act brings IRS and tax preparer reforms",
+      "link": "https://www.accountingtoday.com/news/tas-act-brings-irs-and-tax-preparer-reforms",
+      "published": "2026-12-18T20:40:12.000Z"
+    },
+    {
+      "title": "Survey opens for 2027 Top 100 Firms and Regional Leaders",
+      "link": "https://www.accountingtoday.com/news/survey-opens-for-2027-top-100-firms-and-regional-leaders",
+      "published": "2026-12-18T20:34:24.000Z"
+    },
     {
       "title": "On the move: Bring on the 2027 partners",
       "link": "https://www.accountingtoday.com/news/on-the-move-bring-on-the-2027-partners",
@@ -13,24 +28,9 @@
       "published": "2026-12-18T17:10:10.000Z"
     },
     {
-      "title": "Can you deduct employee meals in 2026 by 100%, 50% or zero?",
+      "title": "Can you deduct employee meals in 2026?",
       "link": "https://www.accountingtoday.com/opinion/can-you-deduct-employee-meals-in-2026-by-100-50-or-zero",
       "published": "2026-12-18T15:14:00.000Z"
-    },
-    {
-      "title": "Tech news: Coupa adds AI agents for back office",
-      "link": "https://www.accountingtoday.com/news/tech-news-coupa-adds-ai-agents-for-back-office",
-      "published": "2026-12-18T14:48:11.000Z"
-    },
-    {
-      "title": "The callback is dead: Why 2027 is the year payment controls go automated",
-      "link": "https://www.accountingtoday.com/opinion/the-callback-is-dead-why-2027-is-the-year-payment-controls-go-automated",
-      "published": "2026-12-18T14:00:00.000Z"
-    },
-    {
-      "title": "What to test before an AI agent touches client work",
-      "link": "https://www.accountingtoday.com/opinion/what-to-test-before-an-ai-agent-touches-client-work",
-      "published": "2026-12-18T14:00:00.000Z"
     }
   ]
 }
