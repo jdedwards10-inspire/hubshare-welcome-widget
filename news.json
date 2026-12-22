@@ -1,7 +1,12 @@
 {
   "source": "Accounting Today",
-  "updated": "2026-12-21T22:34:34.622Z",
+  "updated": "2026-12-22T06:37:40.964Z",
   "items": [
+    {
+      "title": "IRS finalizes rules denying refundable tax credits to undocumented immigrants",
+      "link": "https://www.accountingtoday.com/news/irs-finalizes-rules-denying-refundable-tax-credits-to-undocumented",
+      "published": "2026-12-21T22:31:42.000Z"
+    },
     {
       "title": "IRS provides relief on crypto staking rewards to foreign investors",
       "link": "https://www.accountingtoday.com/news/irs-provides-relief-on-crypto-staking-rewards-to-foreign-investors",
@@ -26,11 +31,6 @@
       "title": "New Jersey joins Trump’s controversial school choice tax credit program",
       "link": "https://www.accountingtoday.com/external-article/new-jersey-joins-trump-s-controversial-school-choice-tax-credit-program",
       "published": "2026-12-21T19:43:39.000Z"
-    },
-    {
-      "title": "Reduce accounting team burnout at family offices",
-      "link": "https://www.accountingtoday.com/opinion/reduce-accounting-team-burnout-at-family-offices",
-      "published": "2026-12-21T19:12:19.000Z"
     }
   ]
 }
