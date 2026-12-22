@@ -1,11 +1,26 @@
 {
   "source": "Accounting Today",
-  "updated": "2026-12-22T16:41:35.121Z",
+  "updated": "2026-12-22T22:59:08.140Z",
   "items": [
     {
-      "title": "Companies spending $1 on AI for every $156 on human workers",
-      "link": "https://www.accountingtoday.com/news/companies-spending-1-on-ai-for-every-156-on-human-workers",
-      "published": "2026-12-22T14:00:00.000Z"
+      "title": "NY SantaCon founder pleads guilty to lying on tax docs",
+      "link": "https://www.accountingtoday.com/external-article/ny-santacon-founder-pleads-guilty-to-lying-on-tax-documents",
+      "published": "2026-12-22T20:35:39.000Z"
+    },
+    {
+      "title": "Two-thirds of firms expect to be owned by PE",
+      "link": "https://www.accountingtoday.com/news/two-thirds-of-firms-expect-to-be-owned-by-pe",
+      "published": "2026-12-22T20:16:58.000Z"
+    },
+    {
+      "title": "In the blogs: From one year to the next",
+      "link": "https://www.accountingtoday.com/news/in-the-blogs-from-one-year-to-the-next",
+      "published": "2026-12-22T19:19:00.000Z"
+    },
+    {
+      "title": "The Year Ahead: Accountants will outgrow the country",
+      "link": "https://www.accountingtoday.com/news/the-year-ahead-accountants-to-outgrow-the-country",
+      "published": "2026-12-22T18:27:48.000Z"
     },
     {
       "title": "Five security checks for the small firm before busy season",
@@ -13,24 +28,9 @@
       "published": "2026-12-22T14:00:00.000Z"
     },
     {
-      "title": "IRS finalizes rules denying refundable tax credits to undocumented immigrants",
-      "link": "https://www.accountingtoday.com/news/irs-finalizes-rules-denying-refundable-tax-credits-to-undocumented",
-      "published": "2026-12-21T22:31:42.000Z"
-    },
-    {
-      "title": "IRS provides relief on crypto staking rewards to foreign investors",
-      "link": "https://www.accountingtoday.com/news/irs-provides-relief-on-crypto-staking-rewards-to-foreign-investors",
-      "published": "2026-12-21T22:07:47.000Z"
-    },
-    {
-      "title": "CFO confidence cools in Q4",
-      "link": "https://www.accountingtoday.com/news/cfo-confidence-cools-in-q4",
-      "published": "2026-12-21T20:55:37.000Z"
-    },
-    {
-      "title": "FreshBooks returns after 2-day outage from attempted cyberattack",
-      "link": "https://www.accountingtoday.com/news/freshbooks-returns-after-2-day-outage-from-attempted-cyberattack",
-      "published": "2026-12-21T20:30:43.000Z"
+      "title": "Companies spending $1 on AI for every $156 on human workers",
+      "link": "https://www.accountingtoday.com/news/companies-spending-1-on-ai-for-every-156-on-human-workers",
+      "published": "2026-12-22T14:00:00.000Z"
     }
   ]
 }
