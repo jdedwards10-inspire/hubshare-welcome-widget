@@ -1,7 +1,22 @@
 {
   "source": "Accounting Today",
-  "updated": "2026-12-23T13:37:58.384Z",
+  "updated": "2026-12-23T20:38:17.776Z",
   "items": [
+    {
+      "title": "Vermont firms combine",
+      "link": "https://www.accountingtoday.com/news/vermont-firms-combine",
+      "published": "2026-12-23T18:21:02.000Z"
+    },
+    {
+      "title": "The hidden cost of cheap AI",
+      "link": "https://www.accountingtoday.com/opinion/the-hidden-cost-of-cheap-ai",
+      "published": "2026-12-23T14:30:00.000Z"
+    },
+    {
+      "title": "Few willing to trust AI agents to spend for them",
+      "link": "https://www.accountingtoday.com/news/few-willing-to-trust-ai-agents-to-shop-for-them",
+      "published": "2026-12-23T14:00:00.000Z"
+    },
     {
       "title": "NY SantaCon founder pleads guilty to lying on tax docs",
       "link": "https://www.accountingtoday.com/external-article/ny-santacon-founder-pleads-guilty-to-lying-on-tax-documents",
@@ -16,21 +31,6 @@
       "title": "In the blogs: From one year to the next",
       "link": "https://www.accountingtoday.com/news/in-the-blogs-from-one-year-to-the-next",
       "published": "2026-12-22T19:19:00.000Z"
-    },
-    {
-      "title": "The Year Ahead: Accountants will outgrow the country",
-      "link": "https://www.accountingtoday.com/news/the-year-ahead-accountants-to-outgrow-the-country",
-      "published": "2026-12-22T18:27:48.000Z"
-    },
-    {
-      "title": "Five security checks for the small firm before busy season",
-      "link": "https://www.accountingtoday.com/opinion/five-security-checks-for-the-small-firm-before-busy-season",
-      "published": "2026-12-22T14:00:00.000Z"
-    },
-    {
-      "title": "Companies spending $1 on AI for every $156 on human workers",
-      "link": "https://www.accountingtoday.com/news/companies-spending-1-on-ai-for-every-156-on-human-workers",
-      "published": "2026-12-22T14:00:00.000Z"
     }
   ]
 }
