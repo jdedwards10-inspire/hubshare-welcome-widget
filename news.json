@@ -1,7 +1,12 @@
 {
   "source": "Accounting Today",
-  "updated": "2026-12-26T21:43:44.580Z",
+  "updated": "2026-12-27T05:35:14.803Z",
   "items": [
+    {
+      "title": "AI beat accountants on two recent tests, but your ledger is a different ballgame",
+      "link": "https://www.accountingtoday.com/opinion/ai-beat-accountants-on-two-recent-tests-but-your-ledger-is-a-different-ballgame",
+      "published": "2026-12-27T02:00:00.000Z"
+    },
     {
       "title": "Why file management is now a capacity and profitability decision for accounting firms",
       "link": "https://www.accountingtoday.com/opinion/why-file-management-is-now-a-capacity-and-profitability-decision-for-accounting-firms",
@@ -26,11 +31,6 @@
       "title": "Setting expectations in year one of your offshoring initiative",
       "link": "https://www.accountingtoday.com/opinion/setting-expectations-in-year-one-of-your-offshoring-initiative",
       "published": "2026-12-24T16:11:56.000Z"
-    },
-    {
-      "title": "Growth professionals need to take accountability",
-      "link": "https://www.accountingtoday.com/news/growth-professionals-need-to-take-accountability",
-      "published": "2026-12-24T15:23:21.000Z"
     }
   ]
 }
